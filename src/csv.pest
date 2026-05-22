@@ -1,0 +1,6 @@
+positive = {(ASCII_DIGIT)+}
+negative = {("-" ~ positive)}
+decimal = {("." ~ positive)}
+field  = { (negative ~ decimal) | negative | (positive ~ decimal) | positive }
+record = { field ~ ("," ~ field)* }
+file = {SOI ~ (record ~ ("\r\n" | "\n"))* ~ EOI}
