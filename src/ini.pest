@@ -1,0 +1,7 @@
+file = {SOI ~ line* ~ EOI}
+line = {section | pair | NEWLINE}
+section = {"[" ~ key ~ "]"}
+value = {(ASCII_ALPHANUMERIC | "." | "/" | "_")*}
+key = {(ASCII_ALPHA_LOWER | "_") ~ (ASCII_ALPHA_LOWER | ASCII_DIGIT | "_")*}
+pair = {key ~ "=" ~ value ~ NEWLINE*}
+WHITESPACE = _{ " " }
