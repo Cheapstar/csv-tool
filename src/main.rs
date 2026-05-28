@@ -13,6 +13,10 @@ pub struct Section {
 }
 
 fn main() {
+    // JSON Parser
+}
+
+fn ini_parser() {
     let unparsed_string = fs::read_to_string("ini.ini").expect("Could not Read the File");
     let parsed_file = CSVParser::parse(Rule::file, &unparsed_string)
         .expect("Expected Parsed String") // this will give array of pairs fulfilling the rules
