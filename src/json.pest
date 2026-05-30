@@ -1,0 +1,9 @@
+string = {"\"" ~ ASCII+ ~ "\""}
+numbers = {ASCII_DIGIT+}
+bool = {"true" | "false"}
+null = {"null"}
+array = {"[" ~ json_value ~ ("," ~ json_value)* ~ "]" }
+object = {"{" ~ (string ~ ":" ~ json_value) ~ ("," ~ string ~ ":" ~ json_value)* ~ "}"}
+json_value = {object | array | string | numbers | bool | null}
+file = {SOI ~ object ~ EOI}
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }

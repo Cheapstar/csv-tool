@@ -7,13 +7,46 @@ use pest_derive::Parser;
 #[grammar = "ini.pest"]
 pub struct CSVParser;
 
-pub struct Section {
-    name: String,
-    pairs: HashMap<String, String>,
+pub enum JSONValue<'a> {
+    // since rust does not allow making random struct
+    // we create our own object using vectors
+    // each value is a tuple (key,value)
+    // this is also recursive
+    Object(Vec<(&'a str, JSONValue<'a>)>),
+    Array(Vec<JSONValue<'a>>),
+    String(&'a str),
+    Number(f64),
+    Boolean(bool),
+    Null,
+}
+
+pub fn serialize_json(obj: &JSONValue) -> String {
+    match obj {
+        JSONValue::Object(items) => {
+            let v: Vec<_> = items
+                .iter()
+                .map(|(name, value)| format!("\"{}\":{}", name, serialize_json(value)))
+                .collect();
+            format!("{{{}}}", v.join(","))
+        }
+        JSONValue::Array(jsonvalues) => {
+            let v: Vec<_> = jsonvalues.iter().map(serialize_json).collect();
+            format!("[{}]", v.join(","))
+        }
+        JSONValue::String(s) => format!("\"{}\"", s),
+        JSONValue::Number(n) => format!("{}", n),
+        JSONValue::Boolean(b) => format!("{}", b),
+        JSONValue::Null => format!("null"),
+    }
 }
 
 fn main() {
     // JSON Parser
+}
+
+pub struct Section {
+    name: String,
+    pairs: HashMap<String, String>,
 }
 
 fn ini_parser() {
