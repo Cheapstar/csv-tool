@@ -1,10 +1,11 @@
+string = ${ "\"" ~ inner ~ "\"" }
 char = {
     !("\"" | "\\") ~ ANY
     | "\\" ~ ("\"" | "\\" | "/" | "b" | "f" | "n" | "r" | "t")
     | "\\" ~ ("u" ~ ASCII_HEX_DIGIT{4})
 }
 inner = @{char*}
-string = ${ "\"" ~ inner ~ "\"" }
+
 number = @{
     "-"?
     ~ ("0" | ASCII_NONZERO_DIGIT ~ ASCII_DIGIT*)
@@ -13,9 +14,11 @@ number = @{
 }
 bool = {"true" | "false"}
 null = {"null"}
-array = {"[" ~ value ~ ("," ~ value)* ~ "]" }
-object = {"{" ~ pair ~ ("," ~ pair)* ~ "}"}
-value = {object | array | string | number | bool | null}
+array = {"[" ~ (value ~ ("," ~ value)*)? ~ "]" }
+object = {"{" ~ (pair ~ ("," ~ pair)*)? ~ "}"}
+
+value = _{object | array | string | number | bool | null}
 pair = {string~":"~value}
-file = {SOI ~ object ~ EOI}
+
+file = _{SOI ~ object ~ EOI}
 WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
