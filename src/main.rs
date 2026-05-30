@@ -5,6 +5,7 @@ use pest_derive::Parser;
 
 use crate::json_parser::{JSONParser, Rule, ast_gen, serialize_json};
 
+mod csv_parser;
 mod ini_parser;
 mod json_parser;
 
