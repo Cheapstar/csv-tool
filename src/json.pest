@@ -1,9 +1,21 @@
-string = {"\"" ~ ASCII+ ~ "\""}
-numbers = {ASCII_DIGIT+}
+char = {
+    !("\"" | "\\") ~ ANY
+    | "\\" ~ ("\"" | "\\" | "/" | "b" | "f" | "n" | "r" | "t")
+    | "\\" ~ ("u" ~ ASCII_HEX_DIGIT{4})
+}
+inner = @{char*}
+string = ${ "\"" ~ inner ~ "\"" }
+number = @{
+    "-"?
+    ~ ("0" | ASCII_NONZERO_DIGIT ~ ASCII_DIGIT*)
+    ~ ("." ~ ASCII_DIGIT*)?
+    ~ (^"e" ~ ("+" | "-")? ~ ASCII_DIGIT+)?
+}
 bool = {"true" | "false"}
 null = {"null"}
-array = {"[" ~ json_value ~ ("," ~ json_value)* ~ "]" }
-object = {"{" ~ (string ~ ":" ~ json_value) ~ ("," ~ string ~ ":" ~ json_value)* ~ "}"}
-json_value = {object | array | string | numbers | bool | null}
+array = {"[" ~ value ~ ("," ~ value)* ~ "]" }
+object = {"{" ~ pair ~ ("," ~ pair)* ~ "}"}
+value = {object | array | string | number | bool | null}
+pair = {string~":"~value}
 file = {SOI ~ object ~ EOI}
 WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
